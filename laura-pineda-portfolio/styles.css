@@ -323,7 +323,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 @media (min-width: 60rem) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
 .video-link { display: block; text-decoration: none; border-radius: var(--radius); }
 .video-thumb {
-  display: block; aspect-ratio: 9 / 16; max-height: 34rem;
+  display: block; aspect-ratio: 2 / 3;
   border-radius: var(--radius); overflow: hidden; background: var(--ink);
 }
 .video-thumb img { width: 100%; height: 100%; object-fit: cover; }

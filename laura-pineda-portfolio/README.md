@@ -55,7 +55,7 @@ Edit `videos.items`. Up to three videos are displayed.
 
 | Field          | Description                                          |
 | -------------- | ---------------------------------------------------- |
-| `thumbnail`    | Cover image in `images/`, e.g. `images/video-oop.jpg` |
+| `thumbnail`    | Cover image in `images/` (2:3, 720 × 1080), e.g. `images/video-oop.jpg` |
 | `thumbnailAlt` | Short description of the cover, for screen readers   |
 | `title`        | Short title in English                               |
 | `learn`        | One sentence describing what the viewer learns       |

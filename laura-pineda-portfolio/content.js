@@ -135,24 +135,24 @@ window.SITE_CONTENT = {
   videos: {
     intro:
       "I make videos about programming, mathematics, and technology for an audience of {followers} followers across TikTok and Instagram.",
-    items: [
+        items: [
       {
         thumbnail: "images/video-databases.jpg",
-        thumbnailAlt: "Cover of the databases video",
-        title: "Databases, explained",
-        learn: "What a database is and why software relies on one.",
+        thumbnailAlt: "Laura with the title “Bases de datos (relacionales) de fútbol” and the 2026 FIFA World Cup logo",
+        title: "Relational databases, World Cup edition",
+        learn: "How relational databases work, explained with the 2026 FIFA World Cup.",
         url: "https://www.instagram.com/reel/DbQ2dfzNNCx/"
       },
       {
         thumbnail: "images/video-decimals.jpg",
-        thumbnailAlt: "Cover of the video about decimal numbers in memory",
-        title: "How decimals live in memory",
-        learn: "How a computer stores decimal numbers in memory.",
+        thumbnailAlt: "Laura with the question “0.1 + 0.2 = 0.3?” on screen",
+        title: "Does 0.1 + 0.2 equal 0.3?",
+        learn: "How a computer stores decimal numbers in memory, and why 0.1 + 0.2 is not exactly 0.3.",
         url: "https://www.instagram.com/reel/DXzZJzQNC1f/"
       },
       {
         thumbnail: "images/video-oop.jpg",
-        thumbnailAlt: "Cover of the object-oriented programming video",
+        thumbnailAlt: "Laura with the title “Explicando POO con la Isla de las Tentaciones”",
         title: "OOP, reality-show style",
         learn: "The core ideas of object-oriented programming, explained through Temptation Island.",
         url: "https://vm.tiktok.com/ZN8QJA6vu/"
