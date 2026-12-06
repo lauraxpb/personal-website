@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laura Pineda Ballesteros — Software Engineering &amp; Mathematics</title>
+  <meta name="description" content="Laura Pineda Ballesteros builds software and explains how it works. Software Engineering and Mathematics student creating videos about programming, maths, and AI.">
+  <meta property="og:title" content="Laura Pineda Ballesteros">
+  <meta property="og:description" content="I build software and explain how it works.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F3EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1A21'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23C9B8F5'%3ELP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Laura Pineda Ballesteros, back to top">LPB</a>
+      <nav aria-label="Sections">
+        <ul class="nav-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Portada -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="wrap">
+        <p class="hero-name" id="hero-name">Laura Pineda Ballesteros</p>
+        <h1 class="hero-title">I build software and <em>explain</em> how it works.</h1>
+        <p class="hero-sub">I study Software Engineering and Mathematics and create videos about programming, maths, and AI.</p>
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore my work</a>
+          <a class="btn btn-ghost" href="#videos">Watch selected videos</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Featured project (rendered from content.js) -->
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <p class="section-label" id="work-heading">Featured project</p>
+        <div id="featured-project"></div>
+        <div id="more-projects" hidden>
+          <h2 class="section-title">More projects</h2>
+          <ul class="project-list" id="project-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Experience -->
+    <section class="experience" id="experience" aria-labelledby="experience-heading">
+      <div class="wrap">
+        <h2 class="section-title" id="experience-heading">Experience</h2>
+        <ol class="timeline" id="experience-list"></ol>
+        <p class="education" id="education"></p>
+      </div>
+    </section>
+
+    <!-- 4. Selected videos -->
+    <section class="videos" id="videos" aria-labelledby="videos-heading">
+      <div class="wrap">
+        <h2 class="section-title" id="videos-heading">Selected videos</h2>
+        <p class="lede" id="videos-intro"></p>
+        <ul class="video-grid" id="video-grid" hidden></ul>
+        <ul class="profile-links" id="video-profiles" aria-label="Video profiles"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <h2 class="contact-title" id="contact-heading">Let’s talk.</h2>
+        <p class="contact-sub">The best way to reach me is LinkedIn.</p>
+        <p class="contact-actions" id="contact-actions"></p>
+        <ul class="contact-links" id="contact-links" aria-label="Profiles"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Laura Pineda Ballesteros</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Turn on JavaScript to see projects, experience and videos. You can also find me on <a href="https://www.linkedin.com/in/laura-pineda-ball">LinkedIn</a>.</p>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var C = window.SITE_CONTENT || {};
+    var links = C.links || {};
+    var metrics = C.metrics || {};
+
+    /* ---------- helpers ---------- */
+    function el(tag, attrs, children) {
+      var node = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          var v = attrs[k];
+          if (v === null || v === undefined || v === false) return;
+          if (k === "text") node.textContent = v;
+          else if (k === "class") node.className = v;
+          else node.setAttribute(k, v === true ? "" : v);
+        });
+      }
+      (children || []).forEach(function (c) {
+        if (c === null || c === undefined) return;
+        node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      });
+      return node;
+    }
+    function filled(v) { return typeof v === "string" && v.trim() !== ""; }
+    // Only https links, or relative paths to files in this folder.
+    function safeUrl(v) {
+      if (!filled(v)) return "";
+      v = v.trim();
+      if (/^https:\/\//i.test(v)) return v;
+      if (/^[a-z0-9._\-\/]+$/i.test(v) && v.indexOf("..") === -1 && v.charAt(0) !== "/") return v;
+      return "";
+    }
+    function fill(text) {
+      return String(text || "").replace(/\{(\w+)\}/g, function (m, key) {
+        return metrics[key] !== undefined ? metrics[key] : m;
+      });
+    }
+    function external(href, label, cls, extraLabel) {
+      return el("a", {
+        href: href, class: cls, target: "_blank", rel: "noopener noreferrer",
+        "aria-label": extraLabel ? label + " " + extraLabel : null
+      }, [label]);
+    }
+    var NEW_TAB = "(opens in a new tab)";
+
+    var PROFILES = [
+      { key: "linkedin", label: "LinkedIn" },
+      { key: "github", label: "GitHub" },
+      { key: "instagram", label: "Instagram" },
+      { key: "tiktok", label: "TikTok" }
+    ];
+
+    /* ---------- projects ---------- */
+    var projects = (C.projects || []).filter(function (p) { return p && filled(p.title); });
+    var featured = projects.filter(function (p) { return p.featured; })[0] || projects[0];
+    var others = projects.filter(function (p) { return p !== featured; });
+
+    function architectureSketch() {
+      // Static drawing of the system described in content.js.
+      var row = function (cls, kicker, text) {
+        return el("li", { class: "arch-node " + cls }, [
+          el("span", { class: "arch-kicker", text: kicker }),
+          el("span", { class: "arch-text", text: text })
+        ]);
+      };
+      return el("figure", { class: "arch" }, [
+        el("ol", { class: "arch-flow", "aria-label": "How a question is processed" }, [
+          row("", "input", "Question"),
+          row("", "step 1", "Embedding"),
+          row("arch-key", "step 2", "MongoDB Atlas Vector Search"),
+          row("arch-fallback", "if it fails", "Text search fallback"),
+          row("", "result", "Industry")
+        ]),
+        el("ul", { class: "arch-endpoints", "aria-label": "Other endpoints" }, [
+          el("li", null, [el("span", { class: "arch-kicker", text: "endpoint" }), " Articles by industry"]),
+          el("li", null, [el("span", { class: "arch-kicker", text: "endpoint" }), " Summaries"])
+        ]),
+        el("figcaption", { text: "Architecture sketch · FastAPI backend" })
+      ]);
+    }
+
+    function walkthroughPanel(w, id) {
+      var steps = (w.steps || []).slice(0, 3);
+      var samples = [
+        el("p", { class: "wt-sample wt-question" }, [
+          el("span", { class: "wt-sample-label", text: "Example question" }),
+          "“" + (w.exampleQuestion || "") + "”"
+        ]),
+        el("p", { class: "wt-sample wt-industry" }, [
+          el("span", { class: "wt-sample-label", text: "Example match" }),
+          el("strong", { text: w.exampleIndustry || "" })
+        ]),
+        el("div", { class: "wt-sample wt-articles" }, [
+          el("span", { class: "wt-sample-label", text: "Articles for " + (w.exampleIndustry || "the industry") }),
+          el("span", { class: "wt-placeholder", "aria-hidden": "true" }),
+          el("span", { class: "wt-placeholder short", "aria-hidden": "true" }),
+          el("span", { class: "wt-placeholder", "aria-hidden": "true" }),
+          el("span", { class: "visually-hidden", text: "Placeholder lines stand in for articles; no real articles are shown." })
+        ])
+      ];
+      return el("div", { class: "walkthrough", id: id, hidden: true }, [
+        el("p", { class: "wt-note" }, [el("span", { class: "wt-badge", text: "Illustrative" }), " " + (w.note || "")]),
+        el("ol", { class: "wt-steps" }, steps.map(function (s, i) {
+          return el("li", { class: "wt-step" }, [
+            el("span", { class: "wt-num", "aria-hidden": "true", text: String(i + 1).padStart(2, "0") }),
+            el("p", { class: "wt-label", text: s.label }),
+            el("h4", { class: "wt-title", text: s.title }),
+            el("p", { class: "wt-body", text: s.body }),
+            samples[i] || null
+          ]);
+        }))
+      ]);
+    }
+
+    function renderFeatured(p) {
+      var mount = document.getElementById("featured-project");
+      if (!p) { document.getElementById("work").hidden = true; return; }
+
+      var shot = p.screenshot && safeUrl(p.screenshot.src);
+      var visual = shot
+        ? el("figure", { class: "shot" }, [
+            el("img", { src: shot, alt: p.screenshot.alt || (p.title + " screenshot"), loading: "lazy", decoding: "async" })
+          ])
+        : architectureSketch();
+
+      var actions = el("div", { class: "project-actions" });
+      var panelId = "walkthrough-panel";
+      if (p.walkthrough && (p.walkthrough.steps || []).length) {
+        var btn = el("button", {
+          type: "button", class: "btn btn-accent", "aria-expanded": "false", "aria-controls": panelId
+        }, [el("span", { class: "btn-icon", "aria-hidden": "true", text: "+" }), "Walk through a query"]);
+        actions.appendChild(btn);
+      }
+      var repo = safeUrl(p.repoUrl);
+      if (repo) actions.appendChild(external(repo, "View the code", "btn btn-on-dark", NEW_TAB));
+
+      var article = el("article", { class: "featured" }, [
+        el("div", { class: "featured-text" }, [
+          el("h2", { class: "featured-title", text: p.title }),
+          filled(p.tagline) ? el("p", { class: "featured-tagline", text: p.tagline }) : null,
+          filled(p.context) ? el("p", { class: "featured-context", text: p.context }) : null,
+          el("ul", { class: "featured-points" }, (p.description || []).map(function (d) { return el("li", { text: fill(d) }); })),
+          (p.stack || []).length ? el("ul", { class: "stack", "aria-label": "Built with" },
+            p.stack.map(function (s) { return el("li", { text: s }); })) : null,
+          actions
+        ]),
+        el("div", { class: "featured-visual" }, [visual])
+      ]);
+      mount.appendChild(article);
+
+      if (p.walkthrough && (p.walkthrough.steps || []).length) {
+        var panel = walkthroughPanel(p.walkthrough, panelId);
+        article.appendChild(panel);
+        var b = actions.querySelector("button");
+        b.addEventListener("click", function () {
+          var open = b.getAttribute("aria-expanded") === "true";
+          b.setAttribute("aria-expanded", String(!open));
+          b.querySelector(".btn-icon").textContent = open ? "+" : "−";
+          panel.hidden = open;
+        });
+      }
+    }
+
+    function renderOthers(list) {
+      if (!list.length) return;
+      var ul = document.getElementById("project-list");
+      list.forEach(function (p) {
+        var shot = p.screenshot && safeUrl(p.screenshot.src);
+        var repo = safeUrl(p.repoUrl);
+        ul.appendChild(el("li", { class: "project-item" }, [
+          shot ? el("img", { src: shot, alt: p.screenshot.alt || "", loading: "lazy", decoding: "async", class: "project-thumb" }) : null,
+          el("div", null, [
+            el("h3", { text: p.title }),
+            filled(p.tagline) ? el("p", { class: "project-tagline", text: p.tagline }) : null,
+            filled(p.context) ? el("p", { text: p.context }) : null,
+            (p.description || []).length ? el("p", { text: p.description.map(fill).join(" ") }) : null,
+            (p.stack || []).length ? el("ul", { class: "stack stack-light", "aria-label": "Built with" },
+              p.stack.map(function (s) { return el("li", { text: s }); })) : null,
+            repo ? external(repo, "View the code", "text-link", NEW_TAB) : null
+          ])
+        ]));
+      });
+      document.getElementById("more-projects").hidden = false;
+    }
+
+    /* ---------- experience ---------- */
+    function renderExperience() {
+      var ol = document.getElementById("experience-list");
+      (C.experience || []).forEach(function (x) {
+        ol.appendChild(el("li", { class: "job" }, [
+          el("p", { class: "job-dates", text: x.dates || "" }),
+          el("div", null, [
+            el("h3", { class: "job-org", text: x.org }),
+            el("p", { class: "job-role", text: x.role }),
+            el("p", { class: "job-body", text: fill(x.body) })
+          ])
+        ]));
+      });
+      var ed = C.education;
+      var edEl = document.getElementById("education");
+      if (ed && filled(ed.org)) {
+        edEl.appendChild(el("span", { class: "education-label", text: "Education" }));
+        edEl.appendChild(document.createTextNode(" " + ed.degree + " · " + ed.org + (ed.dates ? " · " + ed.dates : "")));
+      } else {
+        edEl.hidden = true;
+      }
+    }
+
+    /* ---------- videos ---------- */
+    function platformOf(url) {
+      if (/tiktok\.com/i.test(url)) return "TikTok";
+      if (/instagram\.com/i.test(url)) return "Instagram";
+      if (/youtu\.?be/i.test(url)) return "YouTube";
+      return "the original site";
+    }
+    function renderVideos() {
+      var v = C.videos || {};
+      document.getElementById("videos-intro").textContent = fill(v.intro);
+      var items = (v.items || []).filter(function (it) {
+        return it && safeUrl(it.thumbnail) && filled(it.title) && filled(it.learn) && /^https:\/\//i.test(it.url || "");
+      }).slice(0, 3);
+      var grid = document.getElementById("video-grid");
+      items.forEach(function (it) {
+        var where = platformOf(it.url);
+        grid.appendChild(el("li", { class: "video-card" }, [
+          el("a", { href: it.url, target: "_blank", rel: "noopener noreferrer", class: "video-link" }, [
+            el("span", { class: "video-thumb" }, [
+              el("img", { src: safeUrl(it.thumbnail), alt: it.thumbnailAlt || "", loading: "lazy", decoding: "async" })
+            ]),
+            el("h3", { class: "video-title", text: it.title }),
+            el("span", { class: "video-cta" }, ["Watch on " + where, el("span", { class: "visually-hidden", text: " " + NEW_TAB })])
+          ]),
+          el("p", { class: "video-learn", text: it.learn })
+        ]));
+      });
+      grid.hidden = items.length === 0;
+
+      var prof = document.getElementById("video-profiles");
+      ["tiktok", "instagram"].forEach(function (key) {
+        var url = safeUrl(links[key]);
+        if (!/^https:/.test(url)) return;
+        var label = key === "tiktok" ? "TikTok" : "Instagram";
+        prof.appendChild(el("li", null, [external(url, label + " ↗", "pill", NEW_TAB)]));
+      });
+      prof.hidden = !prof.children.length;
+    }
+
+    /* ---------- contact ---------- */
+    function renderContact() {
+      var actions = document.getElementById("contact-actions");
+      var li = safeUrl(links.linkedin);
+      if (li) actions.appendChild(external(li, "Message me on LinkedIn", "btn btn-primary", NEW_TAB));
+      var resume = safeUrl(links.resume);
+      if (resume) actions.appendChild(external(resume, "View résumé", "btn btn-ghost", NEW_TAB));
+      actions.hidden = !actions.children.length;
+
+      var ul = document.getElementById("contact-links");
+      PROFILES.forEach(function (p) {
+        var url = safeUrl(links[p.key]);
+        if (!/^https:/.test(url)) return;
+        var handle = url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+        ul.appendChild(el("li", null, [
+          el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, [
+            el("span", { class: "contact-platform", text: p.label }),
+            el("span", { class: "contact-handle", text: handle }),
+            el("span", { class: "visually-hidden", text: " " + NEW_TAB })
+          ])
+        ]));
+      });
+    }
+
+    renderFeatured(featured);
+    renderOthers(others);
+    renderExperience();
+    renderVideos();
+    renderContact();
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  })();
+  </script>
+</body>
+</html>
