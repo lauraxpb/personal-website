@@ -32,7 +32,8 @@
   <main id="main">
     <!-- 1. Portada -->
     <section class="hero" id="top" aria-labelledby="hero-name">
-      <div class="wrap">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
         <p class="hero-name" id="hero-name">Laura Pineda Ballesteros</p>
         <h1 class="hero-title">I build software and <em>explain</em> how it works.</h1>
         <p class="hero-sub">I study Software Engineering and Mathematics and create videos about programming, maths, and AI.</p>
@@ -40,6 +41,7 @@
           <a class="btn btn-primary" href="#work">Explore my work</a>
           <a class="btn btn-ghost" href="#videos">Watch selected videos</a>
         </p>
+        </div>
       </div>
     </section>
 
@@ -78,7 +80,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div class="wrap">
         <h2 class="contact-title" id="contact-heading">Let’s talk.</h2>
-        <p class="contact-sub">The best way to reach me is LinkedIn.</p>
+        <p class="contact-sub">Message me on LinkedIn or send me an email.</p>
         <p class="contact-actions" id="contact-actions"></p>
         <ul class="contact-links" id="contact-links" aria-label="Profiles"></ul>
       </div>
@@ -128,7 +130,7 @@
       if (!filled(v)) return "";
       v = v.trim();
       if (/^https:\/\//i.test(v)) return v;
-      if (/^[a-z0-9._\-\/]+$/i.test(v) && v.indexOf("..") === -1 && v.charAt(0) !== "/") return v;
+      if (/^[a-z0-9._\-\/ ()]+$/i.test(v) && v.indexOf("..") === -1 && v.charAt(0) !== "/") return encodeURI(v);
       return "";
     }
     function fill(text) {
@@ -323,16 +325,21 @@
       var grid = document.getElementById("video-grid");
       items.forEach(function (it) {
         var where = platformOf(it.url);
-        grid.appendChild(el("li", { class: "video-card" }, [
+        var img = el("img", { src: safeUrl(it.thumbnail), alt: it.thumbnailAlt || "", decoding: "async" });
+        var card = el("li", { class: "video-card" }, [
           el("a", { href: it.url, target: "_blank", rel: "noopener noreferrer", class: "video-link" }, [
-            el("span", { class: "video-thumb" }, [
-              el("img", { src: safeUrl(it.thumbnail), alt: it.thumbnailAlt || "", loading: "lazy", decoding: "async" })
-            ]),
+            el("span", { class: "video-thumb" }, [img]),
             el("h3", { class: "video-title", text: it.title }),
             el("span", { class: "video-cta" }, ["Watch on " + where, el("span", { class: "visually-hidden", text: " " + NEW_TAB })])
           ]),
           el("p", { class: "video-learn", text: it.learn })
-        ]));
+        ]);
+        // No real thumbnail file yet: hide the card instead of showing an empty frame.
+        img.addEventListener("error", function () {
+          card.remove();
+          grid.hidden = grid.children.length === 0;
+        });
+        grid.appendChild(card);
       });
       grid.hidden = items.length === 0;
 
@@ -351,6 +358,10 @@
       var actions = document.getElementById("contact-actions");
       var li = safeUrl(links.linkedin);
       if (li) actions.appendChild(external(li, "Message me on LinkedIn", "btn btn-primary", NEW_TAB));
+      var email = (links.email || "").trim();
+      if (/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email)) {
+        actions.appendChild(el("a", { href: "mailto:" + email, class: "btn btn-ghost" }, ["Email me"]));
+      }
       var resume = safeUrl(links.resume);
       if (resume) actions.appendChild(external(resume, "View résumé", "btn btn-ghost", NEW_TAB));
       actions.hidden = !actions.children.length;
@@ -370,6 +381,17 @@
       });
     }
 
+    function renderPortrait() {
+      var src = C.portrait && safeUrl(C.portrait.src);
+      if (!src) return;
+      var fig = el("figure", { class: "hero-portrait" }, [
+        el("img", { src: src, alt: C.portrait.alt || "Laura Pineda Ballesteros", decoding: "async" })
+      ]);
+      document.querySelector(".hero-inner").appendChild(fig);
+      document.querySelector(".hero").classList.add("has-portrait");
+    }
+
+    renderPortrait();
     renderFeatured(featured);
     renderOthers(others);
     renderExperience();
