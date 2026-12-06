@@ -12,14 +12,19 @@ window.SITE_CONTENT = {
   /* ------------------------------------------------------------------ */
   /* Links                                                              */
   /* ------------------------------------------------------------------ */
+  /* Portrait for the home section. Put the photo in an images/ folder,
+     e.g. "images/laura.jpg". Empty = typographic home section, no photo. */
+  portrait: { src: "images/laura.jpg", alt: "Portrait of Laura Pineda Ballesteros" },
+
   links: {
+    // Shown as an "Email me" button in Contact. Empty = no button.
+    email: "laurapinedaballesteros@gmail.com",
     linkedin: "https://www.linkedin.com/in/laura-pineda-ball",
     github: "https://github.com/lauraxpb",
     instagram: "https://www.instagram.com/pinedalauuu",
     tiktok: "https://www.tiktok.com/@pinedalauuu",
-    // Public résumé WITHOUT a phone number. Drop the PDF in this folder and
-    // put its file name here, e.g. "Laura-Pineda-Resume.pdf". Empty = no button.
-    resume: ""
+    // Public résumé (no phone number). File in this folder. Empty = no button.
+    resume: "Laura-Pineda-Ballesteros-CV.pdf"
   },
 
   /* ------------------------------------------------------------------ */
@@ -50,11 +55,9 @@ window.SITE_CONTENT = {
         "Other endpoints retrieve articles by industry and generate summaries of them."
       ],
       stack: ["Python", "FastAPI", "Embeddings", "MongoDB Atlas Vector Search"],
-      // A real screenshot of the project. Leave src empty to show the
-      // architecture sketch instead.
-      screenshot: { src: "", alt: "" },
+      // No screenshot on purpose: the architecture sketch is shown instead.
       // Repository link. Empty = the "View the code" button stays hidden.
-      repoUrl: "",
+      repoUrl: "https://github.com/lauraxpb/industry-insight-explorer",
       // Static, illustrative walkthrough. It makes no requests.
       walkthrough: {
         note: "Illustrative example. This shows how a query moves through the system; it is not real output.",
@@ -104,8 +107,8 @@ window.SITE_CONTENT = {
     {
       org: "El Corte Inglés",
       role: "Product Owner Intern, E-commerce",
-      dates: "Sep 2026 – Present",
-      body: "I translate user needs into product specifications and work with Engineering, UX and Business to prioritise features and resolve product issues."
+      dates: "Sep 2026 – Dec 2026",
+      body: "I translated user needs into product specifications and worked with Engineering, UX and Business to prioritise features and resolve product issues."
     },
     {
       org: "Universidad Politécnica de Madrid",
@@ -125,22 +128,35 @@ window.SITE_CONTENT = {
   /* ------------------------------------------------------------------ */
   /* Videos                                                             */
   /* Up to three are shown. A video appears only when it has all four:  */
-  /* thumbnail, title, learn and url. Incomplete entries stay hidden.   */
-  /* Put thumbnails in an images/ folder next to index.html.            */
+  /* thumbnail, title, learn and url, AND the thumbnail file exists.    */
+  /* Save each cover in images/ with exactly the name written below and */
+  /* it appears automatically; until then that card stays hidden.       */
   /* ------------------------------------------------------------------ */
   videos: {
     intro:
       "I make videos about programming, mathematics, and technology for an audience of {followers} followers across TikTok and Instagram.",
     items: [
-      /* Example — remove the comment markers and fill in:
       {
-        thumbnail: "images/video-1.jpg",
-        thumbnailAlt: "Short description of the thumbnail",
-        title: "Short title in English",
-        learn: "One sentence on what you learn from it.",
-        url: "https://www.tiktok.com/@pinedalauuu/video/..."
+        thumbnail: "images/video-databases.jpg",
+        thumbnailAlt: "Cover of the databases video",
+        title: "Databases, explained",
+        learn: "What a database is and why software relies on one.",
+        url: "https://www.instagram.com/reel/DbQ2dfzNNCx/"
+      },
+      {
+        thumbnail: "images/video-decimals.jpg",
+        thumbnailAlt: "Cover of the video about decimal numbers in memory",
+        title: "How decimals live in memory",
+        learn: "How a computer stores decimal numbers in memory.",
+        url: "https://www.instagram.com/reel/DXzZJzQNC1f/"
+      },
+      {
+        thumbnail: "images/video-oop.jpg",
+        thumbnailAlt: "Cover of the object-oriented programming video",
+        title: "OOP, reality-show style",
+        learn: "The core ideas of object-oriented programming, explained through Temptation Island.",
+        url: "https://vm.tiktok.com/ZN8QJA6vu/"
       }
-      */
     ]
   }
 };
